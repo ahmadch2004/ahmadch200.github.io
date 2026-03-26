@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Chantaf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --ink:     #0b0b0b;
+      --ink2:    #141414;
+      --ink3:    #1c1c1c;
+      --rule:    rgba(255,255,255,.07);
+      --rule-hi: rgba(255,183,0,.35);
+      --amber:   #ffb700;
+      --amber2:  #ff8c00;
+      --dim:     #4a4a4a;
+      --mid:     #7a7a7a;
+      --paper:   #e8e2d6;
+      --white:   #f5f0e8;
+      --mono:    'DM Mono', monospace;
+      --display: 'Bebas Neue', sans-serif;
+      --body:    'DM Sans', sans-serif;
+      --ease:    cubic-bezier(.16,1,.3,1);
+    }
+
+    /* ─────────────────────────────────────────
+       BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--body);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    #cursor {
+      position: fixed; z-index: 9999; pointer-events: none;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--amber);
+      transform: translate(-50%,-50%);
+      transition: transform .08s, width .25s var(--ease), height .25s var(--ease), opacity .2s;
+      mix-blend-mode: difference;
+    }
+    #cursor.grow { width: 40px; height: 40px; opacity: .6; }
+
+    ::selection { background: var(--amber); color: var(--ink); }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--amber); }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .032;
+    }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 48px;
+    }
+    nav::after {
+      content: '';
+      position: absolute; bottom: 0; left: 48px; right: 48px;
+      height: 1px; background: var(--rule);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 22px; letter-spacing: .08em;
+      color: var(--white);
+    }
+    .nav-logo em { color: var(--amber); font-style: normal; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--dim); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-avail {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: .1em; color: var(--mid);
+    }
+    .dot-live {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #3ddc84;
+      box-shadow: 0 0 0 0 rgba(61,220,132,.5);
+      animation: ripple 2.4s ease infinite;
+    }
+    @keyframes ripple {
+      0%   { box-shadow: 0 0 0 0   rgba(61,220,132,.5); }
+      70%  { box-shadow: 0 0 0 8px rgba(61,220,132,0); }
+      100% { box-shadow: 0 0 0 0   rgba(61,220,132,0); }
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-rows: 1fr auto;
+      padding: 0 48px; position: relative;
+    }
+    .hero-main {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding-bottom: 60px; padding-top: 140px; position: relative;
+    }
+    .hero-bg-text {
+      position: absolute; top: 50%; left: -8px;
+      transform: translateY(-50%);
+      font-family: var(--display);
+      font-size: clamp(120px, 22vw, 300px); line-height: .85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.04);
+      pointer-events: none; white-space: nowrap; user-select: none; letter-spacing: .02em;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before { content: '—'; color: var(--dim); }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(72px, 12vw, 160px); line-height: .88;
+      letter-spacing: .02em; color: var(--white); position: relative; z-index: 1;
+    }
+    h1 .last { color: var(--amber); }
+    .hero-tagline {
+      margin-top: 32px; max-width: 480px;
+      font-size: 14px; line-height: 1.85; color: var(--mid); position: relative; z-index: 1;
+    }
+    .hero-tagline strong { color: var(--paper); font-weight: 400; }
+    .hero-ctas {
+      display: flex; gap: 14px; margin-top: 40px;
+      position: relative; z-index: 1; flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+      padding: 13px 26px; text-decoration: none;
+      transition: all .25s var(--ease);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-fill { background: var(--amber); color: var(--ink); font-weight: 500; }
+    .btn-fill:hover {
+      background: var(--white);
+      transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--amber);
+    }
+    .btn-outline { border: 1px solid var(--rule); color: var(--mid); }
+    .btn-outline:hover {
+      border-color: var(--amber); color: var(--amber);
+      transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--rule-hi);
+    }
+
+    /* Ticker */
+    .hero-ticker {
+      border-top: 1px solid var(--rule); padding: 16px 0; overflow: hidden;
+    }
+    .ticker-inner {
+      display: flex; gap: 64px; white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--dim); flex-shrink: 0; display: flex; align-items: center; gap: 20px;
+    }
+    .ticker-item::after { content: '◆'; color: var(--amber); font-size: 7px; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─────────────────────────────────────────
+       SECTIONS
+    ───────────────────────────────────────── */
+    .section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 112px 48px; position: relative;
+    }
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 72px;
+    }
+    .section-num {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--amber);
+    }
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 64px); letter-spacing: .04em;
+      color: var(--white); line-height: 1;
+    }
+
+    /* ─────────────────────────────────────────
+       ABOUT
+    ───────────────────────────────────────── */
+    .about-layout {
+      display: grid; grid-template-columns: 1fr 340px;
+      gap: 80px; align-items: start;
+    }
+    .about-text p {
+      font-size: 15px; line-height: 1.9; color: var(--mid); margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--paper); font-weight: 400; }
+    .about-panel { position: sticky; top: 100px; }
+    .panel-block { border: 1px solid var(--rule); margin-bottom: 12px; overflow: hidden; }
+    .panel-block-head {
+      background: var(--ink3); border-bottom: 1px solid var(--rule);
+      padding: 10px 16px; font-family: var(--mono);
+      font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber);
+    }
+    .panel-row {
+      display: flex; justify-content: space-between; padding: 9px 16px;
+      border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 11px;
+    }
+    .panel-row:last-child { border-bottom: none; }
+    .panel-row .k { color: var(--dim); }
+    .panel-row .v { color: var(--paper); text-align: right; }
+    .panel-row .v a { color: var(--amber); text-decoration: none; }
+
+    /* ─────────────────────────────────────────
+       SKILLS
+    ───────────────────────────────────────── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+    }
+    .skill-cell {
+      border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      padding: 32px 28px; transition: background .2s; position: relative; overflow: hidden;
+    }
+    .skill-cell::before {
+      content: attr(data-n);
+      position: absolute; top: 12px; right: 16px;
+      font-family: var(--display); font-size: 64px; line-height: 1;
+      color: rgba(255,183,0,.05); transition: color .3s;
+    }
+    .skill-cell:hover { background: var(--ink2); }
+    .skill-cell:hover::before { color: rgba(255,183,0,.1); }
+    .skill-cell-label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 10px;
+    }
+    .skill-cell-title {
+      font-family: var(--display); font-size: 22px; letter-spacing: .04em;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .skill-cell-desc { font-size: 12px; line-height: 1.7; color: var(--dim); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
+    .pill {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .08em;
+      padding: 3px 8px; border: 1px solid var(--rule); color: var(--mid); transition: border-color .2s, color .2s;
+    }
+    .skill-cell:hover .pill { border-color: rgba(255,183,0,.25); color: var(--paper); }
+
+    /* ─────────────────────────────────────────
+       PROJECTS
+    ───────────────────────────────────────── */
+    .project-row {
+      border-bottom: 1px solid var(--rule); padding: 36px 0;
+      display: grid; grid-template-columns: 52px 1fr auto;
+      gap: 28px; align-items: start; transition: all .2s; cursor: default;
+    }
+    .project-row:first-child { border-top: 1px solid var(--rule); }
+    .project-row:hover { padding-left: 12px; }
+    .proj-idx {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--amber); padding-top: 4px; letter-spacing: .06em;
+    }
+    .proj-year { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: .1em; margin-bottom: 6px; }
+    .proj-title {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.2vw, 28px); letter-spacing: .04em;
+      color: var(--white); margin-bottom: 10px; line-height: 1.05;
+    }
+    .proj-where {
+      font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: .08em; margin-bottom: 10px;
+    }
+    .proj-desc { font-size: 13px; line-height: 1.8; color: var(--dim); max-width: 620px; }
+    .proj-arrow {
+      font-size: 20px; color: var(--dim); padding-top: 4px; transition: color .2s, transform .2s;
+    }
+    .project-row:hover .proj-arrow { color: var(--amber); transform: translate(4px,-4px); }
+
+    /* ─────────────────────────────────────────
+       TIMELINE
+    ───────────────────────────────────────── */
+    .timeline { position: relative; padding-left: 36px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: var(--rule);
+    }
+    .tl-item { margin-bottom: 52px; position: relative; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -40px; top: 9px;
+      width: 9px; height: 9px; border: 1px solid var(--amber);
+      background: var(--ink); box-shadow: 0 0 12px rgba(255,183,0,.4);
+    }
+    .tl-date { font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: .12em; margin-bottom: 6px; }
+    .tl-title { font-family: var(--display); font-size: 26px; letter-spacing: .04em; color: var(--white); margin-bottom: 4px; }
+    .tl-place { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 10px; }
+    .tl-desc { font-size: 13px; line-height: 1.8; color: var(--dim); max-width: 560px; }
+
+    /* ─────────────────────────────────────────
+       INTERESTS
+    ───────────────────────────────────────── */
+    .interests-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+    }
+    .interest-cell {
+      border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+      padding: 36px 32px; transition: background .2s;
+    }
+    .interest-cell:hover { background: var(--ink2); }
+    .interest-ico { font-size: 30px; margin-bottom: 16px; }
+    .interest-title { font-family: var(--display); font-size: 22px; letter-spacing: .04em; color: var(--white); margin-bottom: 10px; }
+    .interest-desc { font-size: 12px; line-height: 1.75; color: var(--dim); }
+
+    /* ─────────────────────────────────────────
+       CONTACT
+    ───────────────────────────────────────── */
+    #contact { background: var(--ink2); border-top: 1px solid var(--rule); text-align: center; }
+    #contact .section { padding-bottom: 120px; }
+    .contact-pretitle {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 24px;
+    }
+    .contact-big {
+      font-family: var(--display);
+      font-size: clamp(40px, 7vw, 96px); color: var(--white); letter-spacing: .04em;
+      line-height: .9; margin-bottom: 48px;
+    }
+    .contact-email {
+      display: inline-block; font-family: var(--display);
+      font-size: clamp(18px, 2.5vw, 28px); letter-spacing: .04em;
+      color: var(--amber); text-decoration: none;
+      border-bottom: 1px solid var(--amber); padding-bottom: 4px; margin-bottom: 52px;
+      transition: color .2s, border-color .2s;
+    }
+    .contact-email:hover { color: var(--white); border-color: var(--white); }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .contact-link {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--dim); text-decoration: none; border: 1px solid var(--rule);
+      padding: 12px 22px; transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .contact-link:hover {
+      color: var(--amber); border-color: var(--amber);
+      transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--rule-hi);
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--rule); padding: 24px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: .08em;
+    }
+
+    /* ─────────────────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      nav::after { left: 24px; right: 24px; }
+      .nav-links, .nav-avail { display: none; }
+      #hero { padding: 0 24px; }
+      .section { padding: 80px 24px; }
+      .about-layout { grid-template-columns: 1fr; gap: 40px; }
+      .about-panel { position: static; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .project-row { grid-template-columns: 40px 1fr; }
+      .proj-arrow { display: none; }
+      .interests-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px; }
+    }
+    @media (max-width: 540px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      body { cursor: auto; }
+      #cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">AC<em>.</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-avail"><span class="dot-live"></span> Ouvert aux opportunités</div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-main">
+    <div class="hero-bg-text" aria-hidden="true">AHMAD<br/>CHANTAF</div>
+    <p class="hero-eyebrow">Informatique · URCA · Reims, France</p>
+    <h1>Ahmad<br/><span class="last">Chantaf</span></h1>
+    <p class="hero-tagline">
+      Étudiant en informatique
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-fill">Voir les projets</a>
+      <a href="https://github.com/ahmadch2004" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C7.612 9.43 6.823 9.06 6.823 9.06c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:ahmadchantaf2004@gmail.com" class="btn btn-outline">Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-ticker">
+    <div class="ticker-inner" aria-hidden="true">
+      <span class="ticker-item">Python</span><span class="ticker-item">C / C++</span><span class="ticker-item">Java</span><span class="ticker-item">LLM Agents</span><span class="ticker-item">Computer Vision</span><span class="ticker-item">Distributed Systems</span><span class="ticker-item">Pentesting</span><span class="ticker-item">OMNeT++</span><span class="ticker-item">Docker</span><span class="ticker-item">Linux</span><span class="ticker-item">HPC</span><span class="ticker-item">Unity / C#</span><span class="ticker-item">PHP / SQL</span><span class="ticker-item">Git</span>
+      <span class="ticker-item">Python</span><span class="ticker-item">C / C++</span><span class="ticker-item">Java</span><span class="ticker-item">LLM Agents</span><span class="ticker-item">Computer Vision</span><span class="ticker-item">Distributed Systems</span><span class="ticker-item">Pentesting</span><span class="ticker-item">OMNeT++</span><span class="ticker-item">Docker</span><span class="ticker-item">Linux</span><span class="ticker-item">HPC</span><span class="ticker-item">Unity / C#</span><span class="ticker-item">PHP / SQL</span><span class="ticker-item">Git</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section">
+    <div class="section-header reveal">
+      <div><div class="section-num">01 /</div><h2>À PROPOS</h2></div>
+    </div>
+    <div class="about-layout">
+      <div class="about-text reveal">
+        <p>Je suis <strong>étudiant en 3e année d’informatique</strong> à l’Université de Reims Champagne-Ardenne, dans le parcours CMI
+        <p>Mon travail couvre la <strong>programmation système</strong>, les <strong>algorithmes distribués</strong>, la <strong>recherche en IA/LLM</strong> et le <strong>développement d’applications</strong>. Je m’intéresse surtout aux problèmes à la frontière de plusieurs domaines, là où la rigueur algorithmique rencontre les contraintes du réel.</p>
+        <p>J’ai effectué un stage de recherche au <strong>laboratoire CRESTIC</strong> en 2025, en intégrant le modèle Segment Anything de Meta dans un outil desktop d’analyse d’images de fresques. En 2026, j’ai coporté deux projets de recherche universitaires : l’un sur la <strong>gestion d’intersections pour véhicules autonomes</strong> via des algorithmes distribués, l’autre sur la conception d’un <strong>agent LLM pour le pentest automatisé</strong>.</p>
+        <p>En dehors de l’informatique, j’applique la même logique fondée sur les données à la <strong>musculation et à la nutrition</strong>, en m’appuyant sur la littérature scientifique du domaine. Je suis aussi <strong>vice-président du pôle réussite</strong> de l’association étudiante de mon université, où je produis des ressources pédagogiques et j’accompagne les étudiants.</p>
+      </div>
+      <div class="about-panel reveal reveal-d2">
+        <div class="panel-block">
+          <div class="panel-block-head">// profile</div>
+          <div class="panel-row"><span class="k">localisation</span><span class="v">Reims, France</span></div>
+          <div class="panel-row"><span class="k">diplôme</span><span class="v">Licence Info (CMI)</span></div>
+          <div class="panel-row"><span class="k">université</span><span class="v">URCA</span></div>
+          <div class="panel-row"><span class="k">né le</span><span class="v">02 / 11 / 2004</span></div>
+          <div class="panel-row"><span class="k">github</span><span class="v"><a href="https://github.com/ahmadch2004" target="_blank" rel="noopener">@ahmadch2004</a></span></div>
+          <div class="panel-row"><span class="k">téléphone</span><span class="v">07 67 68 22 64</span></div>
+        </div>
+        <div class="panel-block">
+          <div class="panel-block-head">// environnement</div>
+          <div class="panel-row"><span class="k">système</span><span class="v">Linux</span></div>
+          <div class="panel-row"><span class="k">conteneurs</span><span class="v">Docker</span></div>
+          <div class="panel-row"><span class="k">gestion de versions</span><span class="v">Git</span></div>
+          <div class="panel-row"><span class="k">virtualisation</span><span class="v">VMware</span></div>
+          <div class="panel-row"><span class="k">simulation</span><span class="v">OMNeT++ · SUMO · Veins</span></div>
+        </div>
+        <div class="panel-block">
+          <div class="panel-block-head">// langages</div>
+          <div class="panel-row"><span class="k">principaux</span><span class="v">Python · C · C++</span></div>
+          <div class="panel-row"><span class="k">secondaires</span><span class="v">Java · PHP · SQL</span></div>
+          <div class="panel-row"><span class="k">jeu vidéo</span><span class="v">C# (Unity)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills" style="border-top:1px solid var(--rule)">
+  <div class="section">
+    <div class="section-header reveal">
+      <div><div class="section-num">02 /</div><h2>COMPÉTENCES</h2></div>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-cell" data-n="01">
+        <div class="skill-cell-label">Systèmes</div>
+        <div class="skill-cell-title">Calcul haute performance</div>
+        <p class="skill-cell-desc">Profilage, identification des goulots d’étranglement et parallélisation de programmes en C. Accélérations mesurables obtenues sur des implémentations de Dijkstra et Sokoban.</p>
+        <div class="pill-row"><span class="pill">C</span><span class="pill">C++</span><span class="pill">HPC</span><span class="pill">Parallélisme</span></div>
+      </div>
+      <div class="skill-cell" data-n="02">
+        <div class="skill-cell-label">IA / ML</div>
+        <div class="skill-cell-title">Apprentissage automatique & agents</div>
+        <p class="skill-cell-desc">Usage appliqué du ML en recherche : segmentation d’images avec Meta SAM et conception d’un agent LLM pour des workflows de sécurité automatisés inspirés du cadre PenHeal.</p>
+        <div class="pill-row"><span class="pill">Python</span><span class="pill">LLM</span><span class="pill">SAM</span><span class="pill">Agents</span></div>
+      </div>
+      <div class="skill-cell" data-n="03">
+        <div class="skill-cell-label">Sécurité</div>
+        <div class="skill-cell-title">Pentest & automatisation</div>
+        <p class="skill-cell-desc">Conception d’agents capables d’analyser des systèmes, d’identifier des vulnérabilités et de proposer des remédiations, avec pour objectif de réduire la surface d’attaque.</p>
+        <div class="pill-row"><span class="pill">Docker</span><span class="pill">VMware</span><span class="pill">Linux</span><span class="pill">Pentest</span></div>
+      </div>
+      <div class="skill-cell" data-n="04">
+        <div class="skill-cell-label">Réseaux</div>
+        <div class="skill-cell-title">Systèmes distribués</div>
+        <p class="skill-cell-desc">Modélisation de la communication V2V et évaluation d’algorithmes de décision distribués pour des véhicules autonomes aux intersections avec OMNeT++, SUMO et Veins.</p>
+        <div class="pill-row"><span class="pill">OMNeT++</span><span class="pill">SUMO</span><span class="pill">Veins</span><span class="pill">CAV</span></div>
+      </div>
+      <div class="skill-cell" data-n="05">
+        <div class="skill-cell-label">Dév</div>
+        <div class="skill-cell-title">Développement d’applications</div>
+        <p class="skill-cell-desc">Interfaces desktop avec Python/Tkinter, développement de jeux avec Unity et C#, développement web back-end avec PHP et SQL.</p>
+        <div class="pill-row"><span class="pill">Python</span><span class="pill">C#</span><span class="pill">Unity</span><span class="pill">PHP</span><span class="pill">SQL</span></div>
+      </div>
+      <div class="skill-cell" data-n="06">
+        <div class="skill-cell-label">Transversal</div>
+        <div class="skill-cell-title">Recherche & leadership</div>
+        <p class="skill-cell-desc">Stage en laboratoire au CRESTIC, deux projets de recherche menés en équipe, vice-président du pôle réussite associatif, représentant étudiant de L3.</p>
+        <div class="pill-row"><span class="pill">Recherche</span><span class="pill">Travail d’équipe</span><span class="pill">Accompagnement</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects" style="border-top:1px solid var(--rule)">
+  <div class="section">
+    <div class="section-header reveal">
+      <div><div class="section-num">03 /</div><h2>PROJETS</h2></div>
+    </div>
+    <div class="reveal">
+      <div class="project-row">
+        <div class="proj-idx">01</div>
+        <div class="proj-body">
+          <div class="proj-year">2026</div>
+          <div class="proj-title">Agent LLM pour le pentest automatisé et la remédiation de vulnérabilités</div>
+          <div class="proj-where">Recherche universitaire · URCA</div>
+          <p class="proj-desc">Conception d’un agent basé sur les LLM capable d’analyser des systèmes et des réseaux, d’identifier des vulnérabilités de sécurité et de proposer des actions correctives. Inspiré du cadre PenHeal, il vise des workflows de pentest automatisés pour réduire la surface d’attaque.</p>
+          <div class="pill-row" style="margin-top:14px"><span class="pill">LLM</span><span class="pill">Security</span><span class="pill">Python</span><span class="pill">Docker</span><span class="pill">PenHeal</span></div>
+        </div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="project-row">
+        <div class="proj-idx">02</div>
+        <div class="proj-body">
+          <div class="proj-year">2026</div>
+          <div class="proj-title">Gestion distribuée de la congestion pour véhicules autonomes</div>
+          <div class="proj-where">Recherche universitaire · URCA</div>
+          <p class="proj-desc">Étude et comparaison d’algorithmes de décision distribuée pour la gestion des priorités de véhicules aux intersections. Simulation de la communication V2V et du trafic avec OMNeT++, Veins et SUMO afin d’évaluer l’impact de chaque stratégie sur la congestion et le débit.</p>
+          <div class="pill-row" style="margin-top:14px"><span class="pill">OMNeT++</span><span class="pill">SUMO</span><span class="pill">Veins</span><span class="pill">Algorithmes distribués</span><span class="pill">CAV</span></div>
+        </div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="project-row">
+        <div class="proj-idx">03</div>
+        <div class="proj-body">
+          <div class="proj-year">2025</div>
+          <div class="proj-title">Segmentation d’images de fresques — laboratoire CRESTIC</div>
+          <div class="proj-where">Stage de recherche · CRESTIC, Reims</div>
+          <p class="proj-desc">Développement d’une application desktop en Python avec Tkinter, intégrant le modèle Segment Anything (SAM) de Meta pour la segmentation interactive d’images de fresques. Outil conçu pour un usage de recherche concret au sein du laboratoire.</p>
+          <div class="pill-row" style="margin-top:14px"><span class="pill">Python</span><span class="pill">Tkinter</span><span class="pill">SAM (Meta)</span><span class="pill">Computer Vision</span></div>
+        </div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="project-row">
+        <div class="proj-idx">04</div>
+        <div class="proj-body">
+          <div class="proj-year">Projet universitaire</div>
+          <div class="proj-title">Optimisation HPC — Dijkstra & Sokoban</div>
+          <div class="proj-where">University Project · URCA</div>
+          <p class="proj-desc">Profilage d’implémentations en C de l’algorithme de Dijkstra et de Sokoban. Identification des goulots critiques et application de techniques de parallélisation, avec validation par comparaison des temps d’exécution avant/après.</p>
+          <div class="pill-row" style="margin-top:14px"><span class="pill">C</span><span class="pill">HPC</span><span class="pill">Parallélisme</span><span class="pill">Benchmarking</span></div>
+        </div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="project-row">
+        <div class="proj-idx">05</div>
+        <div class="proj-body">
+          <div class="proj-year">Projet universitaire</div>
+          <div class="proj-title">Développement de jeu vidéo — Unity / C#</div>
+          <div class="proj-where">University Project · URCA</div>
+          <p class="proj-desc">Conception et développement d’un jeu vidéo complet avec Unity et C#. Mise en place de mécaniques de gameplay, de systèmes d’interaction entre objets et d’une base de code modulaire et propre tout au long du projet.</p>
+          <div class="pill-row" style="margin-top:14px"><span class="pill">Unity</span><span class="pill">C#</span><span class="pill">Game Design</span><span class="pill">OOP</span></div>
+        </div>
+        <div class="proj-arrow">↗</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ─── -->
+<section id="education" style="border-top:1px solid var(--rule)">
+  <div class="section">
+    <div class="section-header reveal">
+      <div><div class="section-num">04 /</div><h2>FORMATION</h2></div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">2023 — AUJOURD’HUI</div>
+        <div class="tl-title">LICENCE INFORMATIQUE (CMI)</div>
+        <div class="tl-place">Université de Reims Champagne-Ardenne · Reims, France</div>
+        <p class="tl-desc">Licence générale d’informatique intégrant le Cursus Master en Ingénierie (CMI), un parcours orienté recherche. Enseignements principaux : algorithmes, systèmes, réseaux, sécurité, IA, calcul distribué et génie logiciel.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2019 — 2022</div>
+        <div class="tl-title">BACCALAURÉAT GÉNÉRAL</div>
+        <div class="tl-place">Lycée Abdel Kader · Lebanon</div>
+        <p class="tl-desc">Spécialités : physique-chimie, SVT et mathématiques. Option : latin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INTERESTS ─── -->
+<section style="border-top:1px solid var(--rule)">
+  <div class="section">
+    <div class="section-header reveal">
+      <div><div class="section-num">05 /</div><h2>AU-DELÀ DU CODE</h2></div>
+    </div>
+    <div class="interests-row reveal">
+      <div class="interest-cell">
+        <div class="interest-ico">🏋️</div>
+        <div class="interest-title">Entraînement fondé sur la science</div>
+        <p class="interest-desc">Investi dans la musculation et la nutrition fondées sur les preuves. J’étudie la littérature scientifique — périodisation, mécanismes de l’hypertrophie, récupération — et j’aborde l’optimisation ici comme je le fais en code.</p>
+      </div>
+      <div class="interest-cell">
+        <div class="interest-ico">🎮</div>
+        <div class="interest-title">Développement de jeux vidéo</div>
+        <p class="interest-desc">Joueur de longue date et développeur à temps partiel. Je vois le jeu vidéo comme un point de rencontre technique entre programmation système, design interactif et simulation temps réel — pas seulement comme un divertissement.</p>
+      </div>
+      <div class="interest-cell">
+        <div class="interest-ico">🔬</div>
+        <div class="interest-title">Veille techno & recherche</div>
+        <p class="interest-desc">Je suis de près les évolutions en IA, en systèmes distribués et en cybersécurité. Je lis des articles scientifiques, je suis les conférences et je reste attentif aux avancées récentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section">
+    <div class="reveal">
+      <p class="contact-pretitle">06 / Contact</p>
+      <div class="contact-big">RESTONS<br/>EN CONTACT.</div>
+      <a href="mailto:ahmadchantaf2004@gmail.com" class="contact-email">ahmadchantaf2004@gmail.com</a>
+    </div>
+    <div class="contact-links reveal reveal-d1">
+      <a href="https://github.com/ahmadch2004" target="_blank" rel="noopener" class="contact-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C7.612 9.43 6.823 9.06 6.823 9.06c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="tel:+33767682264" class="contact-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +33 7 67 68 22 64
+      </a>
+      <a href="https://maps.google.com/?q=Reims,France" target="_blank" rel="noopener" class="contact-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Reims, France
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span>© 2026 Ahmad Chantaf</span>
+  <span>Construit avec HTML · CSS · JS — Zéro dépendance</span>
+  <span>Reims, France</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cur = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .skill-cell, .project-row, .interest-cell').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('grow'));
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Active nav highlight
+  const secs  = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let active = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 140) active = s.id; });
+    links.forEach(a => { a.style.color = (a.getAttribute('href') === '#' + active) ? 'var(--amber)' : ''; });
+  }, { passive: true });
+</script>
+</body>
+</html>
