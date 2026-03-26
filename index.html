@@ -9,9 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet" />
 
   <style>
-    /* ─────────────────────────────────────────
-       TOKENS
-    ───────────────────────────────────────── */
+    
     :root {
       --ink:     #0b0b0b;
       --ink2:    #141414;
@@ -30,9 +28,7 @@
       --ease:    cubic-bezier(.16,1,.3,1);
     }
 
-    /* ─────────────────────────────────────────
-       BASE
-    ───────────────────────────────────────── */
+    
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
@@ -44,7 +40,7 @@
       cursor: none;
     }
 
-    /* Custom cursor */
+   
     #cursor {
       position: fixed; z-index: 9999; pointer-events: none;
       width: 10px; height: 10px; border-radius: 50%;
@@ -60,7 +56,7 @@
     ::-webkit-scrollbar-track { background: var(--ink); }
     ::-webkit-scrollbar-thumb { background: var(--amber); }
 
-    /* Noise overlay */
+   
     body::before {
       content: '';
       position: fixed; inset: 0; z-index: 1000; pointer-events: none;
@@ -68,9 +64,7 @@
       opacity: .032;
     }
 
-    /* ─────────────────────────────────────────
-       NAV
-    ───────────────────────────────────────── */
+   
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 500;
       display: flex; align-items: center; justify-content: space-between;
@@ -111,9 +105,7 @@
       100% { box-shadow: 0 0 0 0   rgba(61,220,132,0); }
     }
 
-    /* ─────────────────────────────────────────
-       HERO
-    ───────────────────────────────────────── */
+  
     #hero {
       min-height: 100vh;
       display: grid; grid-template-rows: 1fr auto;
@@ -172,7 +164,7 @@
       transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--rule-hi);
     }
 
-    /* Ticker */
+    
     .hero-ticker {
       border-top: 1px solid var(--rule); padding: 16px 0; overflow: hidden;
     }
@@ -187,9 +179,7 @@
     .ticker-item::after { content: '◆'; color: var(--amber); font-size: 7px; }
     @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* ─────────────────────────────────────────
-       SECTIONS
-    ───────────────────────────────────────── */
+    
     .section {
       max-width: 1200px; margin: 0 auto;
       padding: 112px 48px; position: relative;
@@ -207,9 +197,7 @@
       color: var(--white); line-height: 1;
     }
 
-    /* ─────────────────────────────────────────
-       ABOUT
-    ───────────────────────────────────────── */
+   
     .about-layout {
       display: grid; grid-template-columns: 1fr 340px;
       gap: 80px; align-items: start;
@@ -234,9 +222,6 @@
     .panel-row .v { color: var(--paper); text-align: right; }
     .panel-row .v a { color: var(--amber); text-decoration: none; }
 
-    /* ─────────────────────────────────────────
-       SKILLS
-    ───────────────────────────────────────── */
     .skills-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
@@ -269,9 +254,7 @@
     }
     .skill-cell:hover .pill { border-color: rgba(255,183,0,.25); color: var(--paper); }
 
-    /* ─────────────────────────────────────────
-       PROJECTS
-    ───────────────────────────────────────── */
+    
     .project-row {
       border-bottom: 1px solid var(--rule); padding: 36px 0;
       display: grid; grid-template-columns: 52px 1fr auto;
@@ -298,9 +281,7 @@
     }
     .project-row:hover .proj-arrow { color: var(--amber); transform: translate(4px,-4px); }
 
-    /* ─────────────────────────────────────────
-       TIMELINE
-    ───────────────────────────────────────── */
+    
     .timeline { position: relative; padding-left: 36px; }
     .timeline::before {
       content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: var(--rule);
@@ -316,9 +297,6 @@
     .tl-place { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 10px; }
     .tl-desc { font-size: 13px; line-height: 1.8; color: var(--dim); max-width: 560px; }
 
-    /* ─────────────────────────────────────────
-       INTERESTS
-    ───────────────────────────────────────── */
     .interests-row {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
@@ -332,9 +310,7 @@
     .interest-title { font-family: var(--display); font-size: 22px; letter-spacing: .04em; color: var(--white); margin-bottom: 10px; }
     .interest-desc { font-size: 12px; line-height: 1.75; color: var(--dim); }
 
-    /* ─────────────────────────────────────────
-       CONTACT
-    ───────────────────────────────────────── */
+    
     #contact { background: var(--ink2); border-top: 1px solid var(--rule); text-align: center; }
     #contact .section { padding-bottom: 120px; }
     .contact-pretitle {
@@ -365,26 +341,20 @@
       transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--rule-hi);
     }
 
-    /* ─────────────────────────────────────────
-       FOOTER
-    ───────────────────────────────────────── */
+   
     footer {
       border-top: 1px solid var(--rule); padding: 24px 48px;
       display: flex; justify-content: space-between; align-items: center;
       font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: .08em;
     }
 
-    /* ─────────────────────────────────────────
-       SCROLL REVEAL
-    ───────────────────────────────────────── */
+    
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
     .reveal.in { opacity: 1; transform: none; }
     .reveal-d1 { transition-delay: .1s; }
     .reveal-d2 { transition-delay: .2s; }
 
-    /* ─────────────────────────────────────────
-       RESPONSIVE
-    ───────────────────────────────────────── */
+    
     @media (max-width: 900px) {
       nav { padding: 18px 24px; }
       nav::after { left: 24px; right: 24px; }
@@ -411,7 +381,7 @@
 
 <div id="cursor"></div>
 
-<!-- ─── NAV ─── -->
+
 <nav>
   <div class="nav-logo">AC<em>.</em></div>
   <ul class="nav-links">
@@ -424,7 +394,7 @@
   <div class="nav-avail"><span class="dot-live"></span> Ouvert aux opportunités</div>
 </nav>
 
-<!-- ─── HERO ─── -->
+
 <section id="hero">
   <div class="hero-main">
     <div class="hero-bg-text" aria-hidden="true">AHMAD<br/>CHANTAF</div>
@@ -450,7 +420,7 @@
   </div>
 </section>
 
-<!-- ─── ABOUT ─── -->
+
 <section id="about">
   <div class="section">
     <div class="section-header reveal">
@@ -492,7 +462,7 @@
   </div>
 </section>
 
-<!-- ─── SKILLS ─── -->
+
 <section id="skills" style="border-top:1px solid var(--rule)">
   <div class="section">
     <div class="section-header reveal">
@@ -539,7 +509,7 @@
   </div>
 </section>
 
-<!-- ─── PROJECTS ─── -->
+
 <section id="projects" style="border-top:1px solid var(--rule)">
   <div class="section">
     <div class="section-header reveal">
@@ -605,7 +575,7 @@
   </div>
 </section>
 
-<!-- ─── EDUCATION ─── -->
+
 <section id="education" style="border-top:1px solid var(--rule)">
   <div class="section">
     <div class="section-header reveal">
@@ -628,7 +598,7 @@
   </div>
 </section>
 
-<!-- ─── INTERESTS ─── -->
+
 <section style="border-top:1px solid var(--rule)">
   <div class="section">
     <div class="section-header reveal">
@@ -654,7 +624,7 @@
   </div>
 </section>
 
-<!-- ─── CONTACT ─── -->
+
 <section id="contact">
   <div class="section">
     <div class="reveal">
@@ -679,7 +649,7 @@
   </div>
 </section>
 
-<!-- ─── FOOTER ─── -->
+
 <footer>
   <span>© 2026 Ahmad Chantaf</span>
   <span>Construit avec HTML · CSS · JS — Zéro dépendance</span>
@@ -687,7 +657,7 @@
 </footer>
 
 <script>
-  // Custom cursor
+  
   const cur = document.getElementById('cursor');
   document.addEventListener('mousemove', e => {
     cur.style.left = e.clientX + 'px';
@@ -698,13 +668,13 @@
     el.addEventListener('mouseleave', () => cur.classList.remove('grow'));
   });
 
-  // Scroll reveal
+  
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Active nav highlight
+  
   const secs  = document.querySelectorAll('section[id]');
   const links = document.querySelectorAll('.nav-links a');
   window.addEventListener('scroll', () => {
